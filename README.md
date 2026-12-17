@@ -4,6 +4,6 @@ Clear out your computer by swiping. Your own AI looks through your files and mak
 
 **Try it:** https://illekuttige.github.io/shredr/
 
-This is the practice version. All 12 files in it are made up. Your choices stay in your own browser.
+This is the practice version. All 6 files in it are made up. Your choices stay in your own browser.
 
 Built for Merry Shipmas 2026.
