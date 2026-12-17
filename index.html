@@ -48,7 +48,9 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 .sync.wait{background:var(--chk)}.sync.bad{background:var(--del)}
 .list{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--tint);font-size:18px;font-weight:700}
 .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 34px/1 var(--fd);letter-spacing:-.02em;opacity:0;pointer-events:none;background:var(--bg);z-index:5}
-.deck{flex:1;position:relative;margin:8px 0 10px}
+.deck{flex:1 1 auto;max-height:600px;min-height:0;position:relative;margin:8px 0 10px}
+#app{justify-content:center}
+@media (max-height:620px){.pics{height:26%}.rw{font-size:34px!important;margin:4px 0!important}.fc .why{font-size:14px}.pad{gap:5px}.pad button{min-height:40px}.deck{margin:4px 0 6px}}
 .flood{position:fixed;inset:0;opacity:0;pointer-events:none;z-index:0}
 .fc{position:absolute;inset:0;background:var(--card);border-radius:28px;box-shadow:0 3px 0 rgba(14,17,22,.08),0 14px 30px rgba(14,17,22,.16);overflow:hidden;display:flex;flex-direction:column;touch-action:none;will-change:transform;z-index:2}
 .fc.under{transform:scale(.94) translateY(12px);filter:brightness(.96);pointer-events:none;z-index:1}
