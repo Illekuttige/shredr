@@ -1,9 +1,14 @@
 # Shredr
 
-Clear out your computer by swiping. Your own AI looks through your files and makes a card for each one, with a recommendation. You swipe to decide: delete, keep, archive, or check again. Nothing is deleted until you check the list at the end.
+Tidy your computer by swiping. Your own AI looks through the folders you pick and makes a card for each thing, with a recommendation. You swipe to decide: delete, keep, archive, or check again. Nothing is deleted until you paste your choices back to your AI, which goes through the deletes with you.
 
 **Try it:** https://illekuttige.github.io/shredr/
 
-This is the practice version. All 8 files in it are made up. Your choices stay in your own browser.
+## How it works
+
+1. **Practice:** swipe through 8 made-up files.
+2. **Your own files:** tick your rules, copy the prompt into an AI that can see your files (for example Claude or ChatGPT on your computer), and it saves a `shredr-cards.json` file.
+3. **Open my cards file:** the file opens in your browser. Nothing is uploaded.
+4. **Copy my choices for my AI:** paste them back, and your AI double checks each delete before moving it to the Bin.
 
 Built for Merry Shipmas 2026.
