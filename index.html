@@ -61,6 +61,7 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 .body{padding:12px 18px 0;flex:1;overflow:hidden}
 .fc.open .body{overflow-y:auto;touch-action:pan-y}
 .meta{font-size:13.5px;font-weight:500;color:var(--soft);margin:0}
+.rw.cv .rlab{color:var(--ink)}.rw.cv{color:var(--ink)}.rw.cv .w{background:var(--chk);border-radius:14px;padding:0 10px;box-shadow:0 4px 0 var(--chk-d);display:inline-block;font-size:.82em;line-height:1.15}
 .rw .rlab{color:var(--ink);font-size:.5em;display:block;margin-bottom:4px}.rw{display:inline-block;font:800 46px/1 var(--fd);letter-spacing:-.02em;color:var(--xw);margin:10px 0 8px}
 .dv{--x:var(--del);--xw:var(--del-w)}.kv{--x:var(--keep);--xw:var(--keep-w)}.av{--x:var(--arc);--xw:var(--arc-w)}.cv{--x:var(--chk);--xw:var(--chk-w)}
 .what{font-size:20px;font-weight:700;line-height:1.2;margin:0 0 5px}
@@ -157,7 +158,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <label><input type="checkbox" value="passwords, keys and sign in files" checked>Passwords, keys and sign in files</label>
 <label><input type="checkbox" value="money, tax, bank and invoice files" checked>Money, tax and invoices</label>
 <label><input type="checkbox" value="contracts and signed documents" checked>Contracts and signed documents</label>
-<label><input type="checkbox" value="client work" checked>Client work</label>
+<label><input type="checkbox" value="client work that is not backed up" checked>Client work that isn't backed up</label>
 <label><input type="checkbox" value="personal photos and videos that are the only copy" checked>Photos and videos that are the only copy</label></div>
 </div>
 <button type="button" class="go" data-to="prompt">Next</button></div>
@@ -219,7 +220,7 @@ async function flush(){if(!db||flushing)return;flushing=true;
 function record(id,choice){const c=byId[id];
  if(choice){dec[id]={choice,rec:c.recommendation,title:c.title,at:new Date().toISOString()}}else delete dec[id];
  outbox[id]=dec[id]||null;pending=Object.keys(outbox).length;saveLocal();syncUI();flush()}
-function word(c){return c.recommendation==='check'?'Check':A[c.recommendation]?.w||c.recommendation}
+function word(c){return A[c.recommendation]?.w||c.recommendation}
 function build(c,under){const d=document.createElement('div');
  const a=A[c.recommendation]||A.check,pv=c.previews.filter(p=>p.src),it=c.items||[],tot=it.reduce((s,x)=>s+(x.bytes||0),0);
  d.className='fc'+(under?' under':'')+(pv.length?'':' noimg');d.dataset.id=c.id;
@@ -231,7 +232,7 @@ function build(c,under){const d=document.createElement('div');
  const xs=[c.proof&&c.what&&['What it is',esc(c.what)],ex.length&&[esc(ex[0]),ex.slice(1).map(esc).join('<br>')],
   ['Section',esc(c.section)],it.length&&['Files ('+it.length+')','<span class="f">'+it.slice(0,12).map(x=>esc(x.location)+' › '+esc(x.parent?x.parent+' › ':'')+esc(x.name)+(x.bytes?' · '+size(x.bytes):'')).join('<br>')+(it.length>12?'<br>and '+(it.length-12)+' more':'')+'</span>']].filter(Boolean);
  d.innerHTML=top+'<div class="body">'+(pv.length?'<p class="meta">'+esc(c.section)+' · '+meta+'</p>':'<div class="plain" style="padding:0"><i></i><span><b>'+esc(c.section)+'</b><p class="meta">'+meta+'</p></span></div>')+
-  '<p class="rw '+a.c+'"><span class="rlab">Recommendation:</span>'+esc(word(c))+'</p><p class="what">'+esc(c.title)+'</p><p class="why">'+esc(c.why)+'</p>'+(c.proof?'<p class="found">'+esc(c.proof)+'</p>':(c.what?'<p class="found">'+esc(c.what)+'</p>':''))+(it.length?'<p class="where">'+esc(it[0].location)+' › '+esc(it[0].parent?it[0].parent+' › ':'')+esc(it[0].name)+(it.length>1?' and '+(it.length-1)+' more':'')+'</p>':'')+chips+
+  '<p class="rw '+a.c+'"><span class="rlab">Recommendation:</span><span class="w">'+esc(word(c))+'</span></p><p class="what">'+esc(c.title)+'</p><p class="why">'+esc(c.why)+'</p>'+(c.proof?'<p class="found">'+esc(c.proof)+'</p>':(c.what?'<p class="found">'+esc(c.what)+'</p>':''))+(it.length?'<p class="where">'+esc(it[0].location)+' › '+esc(it[0].parent?it[0].parent+' › ':'')+esc(it[0].name)+(it.length>1?' and '+(it.length-1)+' more':'')+'</p>':'')+chips+
   '<ul class="x">'+xs.map(r=>'<li><b>'+r[0]+'</b>'+r[1]+'</li>').join('')+'</ul></div><button type="button" class="morebtn">More</button>';
  return d}
 function status(){const done=Object.keys(dec).length,t=cards.length;
