@@ -99,7 +99,7 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 .row{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1.5px solid var(--rule);padding:6px 0}
 .row:first-child{border-top:0}
 .row span{flex:1;font-size:15px;font-weight:600;line-height:1.25}
-.row select{font:600 15px inherit;border-radius:10px;border:1.5px solid var(--line);padding:8px;background:var(--panel);color:var(--ink);font-size:16px}
+.row select{font-weight:600;font-size:15px;font-family:inherit;border-radius:10px;border:1.5px solid var(--line);padding:8px;background:var(--panel);color:var(--ink);font-size:16px}
 .cta{display:grid;gap:8px;margin-top:12px}
 .cta button{min-height:52px;border-radius:99px;font-size:17px;font-weight:700;border:0;background:var(--chk);box-shadow:0 5px 0 var(--chk-d)}
 .tl{align-self:flex-start;border:0;background:none;font-size:15px;font-weight:600;color:var(--soft);padding:8px 0;min-height:44px}
@@ -124,7 +124,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .setup h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:14px 4px 6px}
 .setup .scroll{flex:1;overflow-y:auto;margin:0 0 12px;padding:0;-webkit-overflow-scrolling:touch}
 .setup .go{flex:none;width:100%;margin-top:10px}.step2{margin:18px 0 0;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.3;font-weight:500;color:var(--soft);text-align:left}.step2.s1{margin-top:0}.step2 i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:800 15px var(--fd);font-style:normal;color:#0e1116;background:var(--arc)}.step2:not(.s1) i{background:var(--chk)}.step2 b{color:var(--ink)}.step2 .fn{white-space:nowrap}
-.setup .ticks select{font:600 15px inherit;border:1.5px solid var(--line);border-radius:10px;padding:3px 6px;background:var(--panel);color:var(--ink);margin-left:2px}
+.setup .ticks select{font-weight:600;font-size:16px;font-family:inherit;border:1.5px solid var(--line);border-radius:10px;padding:3px 6px;background:var(--panel);color:var(--ink);margin-left:2px}
 .split{display:flex;align-items:center;gap:10px;margin:16px 0 2px;font-size:13.5px;font-weight:600;color:var(--soft)}.split::before,.split::after{content:"";flex:1;height:1.5px;background:var(--line)}
 .filebtn{display:flex;align-items:center;justify-content:center;cursor:pointer}.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
 .bk{position:absolute;left:18px;top:calc(18px + var(--sat));width:44px;height:44px;border:0;border-radius:50%;background:var(--tint);font-size:20px;font-weight:600}
@@ -134,7 +134,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .ticks input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:9px;border:2.5px solid #9aa1af;margin:0;display:grid;place-items:center;cursor:pointer}
 .ticks input:checked{background:var(--keep);border-color:var(--keep-d)}
 .ticks input:checked::after{content:"";width:11px;height:6px;border-left:3px solid #0e1116;border-bottom:3px solid #0e1116;transform:rotate(-45deg) translate(1px,-1px)}
-.addf{display:flex;gap:8px;padding:8px 0;border-top:1.5px solid var(--rule);align-items:stretch}.addf input{flex:1;min-width:0;box-sizing:border-box;height:44px;font:500 16px inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);color:var(--ink);user-select:text;-webkit-user-select:text}.addf button{border:0;border-radius:12px;background:var(--tint);font-weight:700;padding:0 16px;height:44px;min-height:0}
+.addf{display:flex;gap:8px;padding:8px 0;border-top:1.5px solid var(--rule);align-items:stretch}.addf input{flex:1;min-width:0;box-sizing:border-box;height:44px;font-weight:500;font-size:16px;font-family:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);color:var(--ink);user-select:text;-webkit-user-select:text}.addf button{border:0;border-radius:12px;background:var(--tint);font-weight:700;padding:0 16px;height:44px;min-height:0}
 .hintf{margin:0 0 8px;font-size:13.5px;color:var(--soft);font-weight:500}
 .ptext{background:var(--card);border-radius:18px;padding:14px;margin:0;font:500 13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 .chk2{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;margin:10px 4px 0}
@@ -154,11 +154,14 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .infop ul{margin:0;padding:0 0 0 18px;display:grid;gap:7px;font-size:14px;line-height:1.35;font-weight:500;color:var(--soft)}
 .infox{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:var(--tint);font-size:14px;font-weight:700}
 @media (min-width:700px){.setup .go{max-width:none;margin-top:10px}}
-.stamp{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:rgba(255,198,74,.96);border-radius:inherit;animation:stampin .22s ease-out}.stamp i{width:52px;height:52px;border-radius:50%;background:#0e1116;color:#ffc64a;display:grid;place-items:center;font:800 26px/1 var(--fd);font-style:normal}.stamp b{font:800 24px/1.1 var(--fd);color:#0e1116}.stamp span{font-size:15px;line-height:1.35;font-weight:600;color:#3a2a00;max-width:260px}@keyframes stampin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.stamp{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:#ffc64a;border-radius:inherit;animation:stampin .22s ease-out}.stamp i{width:52px;height:52px;border-radius:50%;background:#0e1116;color:#ffc64a;display:grid;place-items:center;font:800 26px/1 var(--fd);font-style:normal}.stamp b{font:800 24px/1.1 var(--fd);color:#0e1116}.stamp span{font-size:15px;line-height:1.35;font-weight:600;color:#3a2a00;max-width:260px}@keyframes stampin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .fc:not(.open) .body .cut{visibility:hidden}
 @media (max-height:700px){.pics{height:27%}}
 @media (max-height:620px){.pics{height:23%}}
 .toast{position:fixed;left:50%;top:calc(64px + var(--sat));transform:translate(-50%,-8px);width:min(420px,calc(100% - 28px));background:var(--ink);color:var(--bg);border-radius:16px;padding:11px 14px;font-size:14.5px;line-height:1.3;font-weight:600;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(14,17,22,.25)}.toast.on{opacity:1;transform:translate(-50%,0)}
+.addf.own textarea{flex:1;min-width:0;box-sizing:border-box;height:44px;resize:none;overflow:hidden;font-weight:500;font-size:16px;line-height:1.3;font-family:inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;background:var(--panel);color:var(--ink);user-select:text;-webkit-user-select:text}
+.addf.own button{height:auto;align-self:stretch}
+.addf.own textarea.two{height:64px;padding:10px}
 </style></head>
 <body>
 <div class="start" id="start"><div class="br"><span id="smon"></span>shredr</div>
@@ -182,14 +185,14 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <label><input type="checkbox" value="return labels and receipts for things already sent back and refunded">Returns that are already sent back and refunded</label>
 <label><input type="checkbox" value="plane, train and event tickets for trips and events that are over">Plane, train and event tickets for trips that are over</label>
 <label><input type="checkbox" value="delivery and order confirmations for things that already arrived">Delivery confirmations for things that already arrived</label>
-<form class="addf" data-list="tDel"><input type="text" placeholder="Like school notes from last year" aria-label="Your own rule for deleting" autocomplete="off"><button type="submit">Add</button></form></div>
+<form class="addf own" data-list="tDel"><textarea rows="1" placeholder="Add your own, like school notes from last year" aria-label="Your own rule for deleting" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form></div>
 <h3>Always suggest Keep</h3><div class="ticks" id="tKeep">
 <label><input type="checkbox" value="passwords, keys and sign in files" checked>Passwords, keys and sign in files</label>
 <label><input type="checkbox" value="money, tax, bank and invoice files" checked>Money, tax and invoices</label>
 <label><input type="checkbox" value="contracts and signed documents" checked>Contracts and signed documents</label>
 <label><input type="checkbox" value="client work that is not backed up" checked>Client work that isn't backed up</label>
 <label><input type="checkbox" value="personal photos and videos that are the only copy" checked>Photos and videos that are the only copy</label>
-<form class="addf" data-list="tKeep"><input type="text" placeholder="Like photos of my dog" aria-label="Your own rule for keeping" autocomplete="off"><button type="submit">Add</button></form></div>
+<form class="addf own" data-list="tKeep"><textarea rows="1" placeholder="Add your own, like photos of my dog" aria-label="Your own rule for keeping" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form></div>
 </div>
 <button type="button" class="go" data-to="prompt">Next</button></div>
 <div class="start setup off" id="prompt"><button type="button" class="bk" data-to="rules" aria-label="Back">←</button>
@@ -386,12 +389,16 @@ ${FMT}
 
 Then tell me it is ready, so I can open it in Shredr.`}
 document.querySelectorAll('.setup input,.setup select').forEach(i=>i.addEventListener('change',buildPrompt));
-document.querySelectorAll('form.addf[data-list]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const t=f.querySelector('input'),v=t.value.trim().replace(/[<>"]/g,'').slice(0,120);if(!v)return;
- const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked>';l.firstChild.value=v;l.append(v);l.firstChild.addEventListener('change',buildPrompt);f.before(l);t.value='';buildPrompt()}));
-function show(id){['start','rules','prompt'].forEach(x=>$(x).classList.toggle('off',x!==id));if(id==='prompt')buildPrompt()}
+// The hint box grows to two lines only when its hint would not fit on one.
+function fitHints(){document.querySelectorAll('.addf.own textarea').forEach(t=>{if(!t.clientWidth)return;t.classList.remove('two');const d=document.createElement('span'),cs=getComputedStyle(t);d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:'+cs.font;d.textContent=t.value||t.placeholder;document.body.appendChild(d);const need=d.offsetWidth;d.remove();t.classList.toggle('two',need>t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-8)})}
+addEventListener('resize',fitHints);try{document.fonts.ready.then(fitHints);document.fonts.addEventListener('loadingdone',fitHints)}catch(e){}document.querySelectorAll('.addf.own textarea').forEach(t=>t.addEventListener('input',fitHints));
+document.querySelectorAll('form.addf[data-list] textarea').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.form.requestSubmit()}}));
+document.querySelectorAll('form.addf[data-list]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const t=f.querySelector('textarea'),v=t.value.trim().replace(/\s+/g,' ').replace(/[<>"]/g,'').slice(0,120);if(!v)return;
+ const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked>';l.firstChild.value=v;l.append(v);l.firstChild.addEventListener('change',buildPrompt);f.before(l);t.value='';fitHints();buildPrompt()}));
+function show(id){['start','rules','prompt'].forEach(x=>$(x).classList.toggle('off',x!==id));if(id==='prompt')buildPrompt();if(id==='rules')fitHints()}
 document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.to)));
-$('own').addEventListener('click',()=>show('rules'));
-$('mine').addEventListener('click',()=>{$('sheet').classList.remove('on');show('rules')});
+$('own').addEventListener('click',()=>{show('rules');fitHints()});
+$('mine').addEventListener('click',()=>{$('sheet').classList.remove('on');show('rules');fitHints()});
 function copyText(t,b,done){const ok=()=>{const o=b.textContent;b.textContent=done;setTimeout(()=>b.textContent=o,2200)};
  try{navigator.clipboard.writeText(t).then(ok,()=>{fallback(t);ok()})}catch(e){fallback(t);ok()}}
 function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
