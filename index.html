@@ -41,7 +41,7 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 .lb figcaption{color:#fff;font-size:14px;margin-top:8px;text-align:center}
 .lb .count{color:#fff;font-size:13px;text-align:center;margin-top:8px}
 .lb .close{align-self:flex-end;margin:0 14px 8px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;font-weight:700;font-size:15px}
-.prog{flex:1}
+.prog{flex:1;min-width:0}
 .prog b{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:var(--soft)}
 .track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .fill{height:100%;width:0;border-radius:99px;background:var(--ink);transition:width .4s,background .6s}.fill.near{background:var(--keep)}
@@ -49,7 +49,7 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 .sync.wait{background:var(--chk)}.sync.bad{background:var(--del)}
 .list{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--tint);font-size:18px;font-weight:700}
 .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 34px/1 var(--fd);letter-spacing:-.02em;opacity:0;pointer-events:none;background:var(--bg);z-index:5}
-.deck{flex:1 1 auto;max-height:600px;min-height:0;position:relative;margin:8px 0 10px}
+.deck{flex:1 1 auto;max-height:600px;min-height:0;position:relative;margin:8px 0 10px;display:flex}
 #app{justify-content:center}
 @media (max-height:620px){.pics{height:26%}.rw{font-size:34px!important;margin:4px 0!important}.fc .why{font-size:14px}.pad{gap:5px}.pad button{min-height:40px}.deck{margin:4px 0 6px}}
 .flood{position:fixed;inset:0;opacity:0;pointer-events:none;z-index:0}
@@ -139,6 +139,10 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 @media (min-width:700px){.setup{justify-content:flex-start}.setup .go{max-width:none}.start{justify-content:center}.start .go{margin-top:32px;max-width:360px}.start h1{margin-top:24px}}
 .msg{margin:auto;text-align:center;max-width:320px;font-weight:500;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.fill,.pics{transition:none}}
+.start{overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-height:700px){.start:not(.setup) h1{font-size:clamp(28px,8vw,34px);margin:18px 0 14px}.how{gap:9px}.how li{font-size:15px}.how i{width:34px;height:34px}.how li{grid-template-columns:34px 1fr}.gos{gap:10px;padding-top:14px}.start .go{min-height:50px}}
+@media (max-height:620px){.start:not(.setup){padding-top:calc(14px + var(--sat));padding-bottom:calc(16px + var(--sab))}.start .br{font-size:22px}.start .br span{width:36px;height:36px}.start:not(.setup) h1{font-size:28px;margin:12px 0 10px}.how{gap:7px}.how li{font-size:14.5px;line-height:1.25}.gos{gap:9px;padding-top:10px}.start .go{min-height:48px}.setup{padding-top:calc(62px + var(--sat))}.setup h2{font-size:26px}.setup .sub{font-size:14px;margin-bottom:8px}.setup .bk{top:calc(12px + var(--sat))}.step2{margin-top:10px;padding:8px 12px;font-size:14px}.setup .go{margin-top:8px}.setup .fine{margin-top:6px}}
+@media (max-height:570px){.start .br{font-size:20px}.start .br span{width:30px;height:30px}.start:not(.setup) h1{font-size:25px;margin:8px 0 8px}.how{gap:6px}.how li{font-size:14px}.how i{width:30px;height:30px;font-size:16px}.how li{grid-template-columns:30px 1fr;gap:10px}.start .go{min-height:46px;font-size:16px}.setup{padding-top:calc(56px + var(--sat))}.setup h2{font-size:24px}.setup .sub{font-size:13px;line-height:1.3}.step2{font-size:13px}.setup .fine{font-size:12.5px}}
 </style></head>
 <body>
 <div class="start" id="start"><div class="br"><span id="smon"></span>shredr</div>
@@ -209,7 +213,7 @@ function mon(f){const r=v=>Math.round(v*10)/10,q=geo(f),{rx,ry,cy,top,g,hw,y0,fx
 // Fatness never stops: it grows with every GB eaten (on a log curve, so tiny files still show and huge ones keep adding), plus a little for every delete.
 function fatOf(gb,n){return 14*Math.log(1+gb*300)+2*n}
 // On screen he grows taller and wider until he fills his corner, then keeps getting rounder inside it.
-function sizeMon(f){const q=geo(f),asp=q.hw*2/(100-q.y0),room=Math.max(48,($('app').clientWidth||320)*.36),h=Math.min(46+f*.3,84),w=Math.min(h*asp,room),el=$('bsvg');el.style.width=Math.round(w)+'px';el.style.height=Math.round(Math.min(h,w/asp))+'px'}
+function sizeMon(f){const q=geo(f),asp=q.hw*2/(100-q.y0),room=Math.max(48,($('app').clientWidth||320)*.42),h=Math.min(46+f*.3,84),w=Math.min(h*asp,room),el=$('bsvg');el.style.width=Math.round(w)+'px';el.style.height=Math.round(Math.min(h,w/asp))+'px'}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const size=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':b>=1e6?(b/1e6).toFixed(1)+' MB':b>=1e3?Math.round(b/1e3)+' KB':b+' bytes';
@@ -295,7 +299,7 @@ document.querySelectorAll('.pad [data-a]').forEach(b=>b.addEventListener('click'
 $('undo').addEventListener('click',undo);
 addEventListener('keydown',e=>{if($('sheet').classList.contains('on')||$('lb').classList.contains('on'))return;const k={ArrowLeft:'delete',ArrowRight:'keep',ArrowDown:'archive',ArrowUp:'skip'}[e.key];
  if(k){e.preventDefault();act(k)}else if(e.key==='z')undo();else if(e.key==='c')act('check')});
-document.addEventListener('touchmove',e=>{if(!e.target.closest('.rows,.fc.open .body,.lb,.scroll'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('.rows,.fc.open .body,.lb,.scroll,.start'))e.preventDefault()},{passive:false});
 function openSheet(done){const ids=Object.keys(dec),n={delete:0,keep:0,archive:0,check:0};ids.forEach(i=>n[dec[i].choice]=(n[dec[i].choice]||0)+1);
  $('shT').textContent=done?'Round done':'Your choices';
  $('shP').textContent=ids.length+' decided. Change any of them here. '+(OWN?'Nothing is touched until you paste your choices into your AI.':'These are practice files, so nothing real is touched.');
