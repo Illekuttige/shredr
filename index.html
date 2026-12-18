@@ -162,6 +162,11 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .addf.own textarea{flex:1;min-width:0;box-sizing:border-box;height:44px;resize:none;overflow:hidden;font-weight:500;font-size:16px;line-height:1.3;font-family:inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;background:var(--panel);color:var(--ink);user-select:text;-webkit-user-select:text}
 .addf.own button{height:auto;align-self:stretch}
 .addf.own textarea.two{height:64px;padding:10px}
+.setup .scroll{scrollbar-width:none}
+.setup .scroll::-webkit-scrollbar{display:none}
+.sbar{position:absolute;width:5px;border-radius:3px;background:rgba(14,17,22,.12);pointer-events:none;z-index:4}
+.sbar i{position:absolute;left:0;right:0;border-radius:3px;background:rgba(14,17,22,.55)}
+.sbar.off{display:none}
 </style></head>
 <body>
 <div class="start" id="start"><div class="br"><span id="smon"></span>shredr</div>
@@ -390,12 +395,18 @@ ${FMT}
 Then tell me it is ready, so I can open it in Shredr.`}
 document.querySelectorAll('.setup input,.setup select').forEach(i=>i.addEventListener('change',buildPrompt));
 // The hint box grows to two lines only when its hint would not fit on one.
-function fitHints(){document.querySelectorAll('.addf.own textarea').forEach(t=>{if(!t.clientWidth)return;t.classList.remove('two');const d=document.createElement('span'),cs=getComputedStyle(t);d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:'+cs.font;d.textContent=t.value||t.placeholder;document.body.appendChild(d);const need=d.offsetWidth;d.remove();t.classList.toggle('two',need>t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-8)})}
+function fitHints(){document.querySelectorAll('.addf.own textarea').forEach(t=>{if(!t.clientWidth)return;t.classList.remove('two');const d=document.createElement('span'),cs=getComputedStyle(t);d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:'+cs.font;d.textContent=t.value||t.placeholder;document.body.appendChild(d);const need=d.offsetWidth;d.remove();t.classList.toggle('two',need>t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-8)});requestAnimationFrame(bars)}
 addEventListener('resize',fitHints);try{document.fonts.ready.then(fitHints);document.fonts.addEventListener('loadingdone',fitHints)}catch(e){}document.querySelectorAll('.addf.own textarea').forEach(t=>t.addEventListener('input',fitHints));
 document.querySelectorAll('.addf.own textarea').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.form.requestSubmit()}}));
 document.querySelectorAll('form.addf[data-list]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const t=f.querySelector('textarea'),v=t.value.trim().replace(/\s+/g,' ').replace(/[<>"]/g,'').slice(0,120);if(!v)return;
  const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked>';l.firstChild.value=v;l.append(v);l.firstChild.addEventListener('change',buildPrompt);f.before(l);t.value='';fitHints();buildPrompt()}));
-function show(id){['start','rules','prompt'].forEach(x=>$(x).classList.toggle('off',x!==id));if(id==='prompt')buildPrompt();if(id==='rules')fitHints()}
+function show(id){['start','rules','prompt'].forEach(x=>$(x).classList.toggle('off',x!==id));if(id==='prompt')buildPrompt();if(id==='rules')fitHints();requestAnimationFrame(bars)}
+// Always visible scroll bar for the setup lists, since phones hide the real one until you scroll.
+function bars(){document.querySelectorAll('.setup .scroll').forEach(sc=>{const par=sc.parentElement;if(getComputedStyle(par).position==='static')par.style.position='relative';let b=sc._bar;if(!b){b=document.createElement('div');b.className='sbar';b.innerHTML='<i></i>';par.appendChild(b);sc._bar=b;sc.addEventListener('scroll',bars,{passive:true})}
+const h=sc.clientHeight,H=sc.scrollHeight;if(!h||H<=h+2){b.classList.add('off');return}b.classList.remove('off');
+b.style.top=(sc.offsetTop+4)+'px';b.style.height=(h-8)+'px';b.style.left=(sc.offsetLeft+sc.offsetWidth+Math.min(8,Math.max(2,(par.clientWidth-sc.offsetLeft-sc.offsetWidth)/2-2)))+'px';
+const th=Math.max(28,(h-8)*h/H),y=(h-8-th)*sc.scrollTop/(H-h);b.firstChild.style.height=th+'px';b.firstChild.style.top=y+'px'})}
+addEventListener('resize',bars);
 document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.to)));
 $('own').addEventListener('click',()=>{show('rules');fitHints()});
 $('mine').addEventListener('click',()=>{$('sheet').classList.remove('on');show('rules');fitHints()});
