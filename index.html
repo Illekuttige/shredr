@@ -288,7 +288,7 @@ document.querySelectorAll('.pad [data-a]').forEach(b=>b.addEventListener('click'
 $('undo').addEventListener('click',undo);
 addEventListener('keydown',e=>{if($('sheet').classList.contains('on')||$('lb').classList.contains('on'))return;const k={ArrowLeft:'delete',ArrowRight:'keep',ArrowDown:'archive',ArrowUp:'skip'}[e.key];
  if(k){e.preventDefault();act(k)}else if(e.key==='z')undo();else if(e.key==='c')act('check')});
-document.addEventListener('touchmove',e=>{if(!e.target.closest('.rows,.fc.open .body,.lb'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('.rows,.fc.open .body,.lb,.scroll'))e.preventDefault()},{passive:false});
 function openSheet(done){const ids=Object.keys(dec),n={delete:0,keep:0,archive:0,check:0};ids.forEach(i=>n[dec[i].choice]=(n[dec[i].choice]||0)+1);
  $('shT').textContent=done?'Round done':'Your choices';
  $('shP').textContent=ids.length+' decided. Change any of them here. '+(OWN?'Nothing is touched until you paste your choices into your AI.':'These are practice files, so nothing real is touched.');
