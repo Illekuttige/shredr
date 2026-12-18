@@ -16,9 +16,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 "Instrument Sans",syste
 button{font-family:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 #app{position:fixed;inset:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + var(--sat)) 14px calc(14px + var(--sab))}
-.top{height:46px;display:flex;align-items:center;gap:10px;flex:none;position:relative}
-.belly{position:relative;width:48px;height:46px;flex:none;border:0;background:none;padding:0}
-.belly svg{display:block;width:48px;height:46px}
+.top{min-height:46px;display:flex;align-items:center;gap:10px;flex:none;position:relative}
+.belly{position:relative;min-width:48px;min-height:46px;flex:none;border:0;background:none;padding:0;display:flex;justify-content:center;align-items:flex-end}
+.belly>span:first-child{display:block;width:48px;height:46px;transition:width .45s cubic-bezier(.3,1.5,.5,1),height .45s cubic-bezier(.3,1.5,.5,1)}
+.belly svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
 .belly .n{position:absolute;left:50%;transform:translateX(-50%);bottom:-9px;white-space:nowrap;height:19px;border-radius:99px;background:var(--keep);font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 6px;box-shadow:0 0 0 2px var(--bg)}
 .belly .n[hidden]{display:none}
 .mo{display:none}.belly.hungry .mo{display:block}.belly.hungry .mc{display:none}.belly.hungry svg{transform:scale(1.18);transition:transform .15s}
@@ -201,8 +202,14 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 {
 const $=i=>document.getElementById(i);
 const A={delete:{w:'Delete',c:'dv',v:'--del',ar:'← '},keep:{w:'Keep',c:'kv',v:'--keep',ar:'→ '},archive:{w:'Archive',c:'av',v:'--arc',ar:'↓ '},check:{w:'Check again',c:'cv',v:'--chk',ar:''},skip:{w:'Skip',c:'',v:'--tint',ar:'↑ '}};
-function mon(l){const rx=25+l*5,ry=26+l*2.5,cy=58-l;
-return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 30 L33 11 L45 26Z M70 30 L67 11 L55 26Z" fill="var(--mon)"/><ellipse cx="38" cy="93" rx="9" ry="5" fill="var(--mon)"/><ellipse cx="62" cy="93" rx="9" ry="5" fill="var(--mon)"/><ellipse cx="50" cy="'+cy+'" rx="'+rx+'" ry="'+(ry+8)+'" fill="var(--mon)"/><ellipse cx="50" cy="'+(cy+14)+'" rx="'+(rx-8)+'" ry="'+(ry-9)+'" fill="var(--mon2)"/><circle cx="41" cy="'+(cy-15)+'" r="7.5" fill="#fff"/><circle cx="59" cy="'+(cy-15)+'" r="7.5" fill="#fff"/><circle cx="42" cy="'+(cy-14)+'" r="3.4" fill="#1a1230"/><circle cx="58" cy="'+(cy-14)+'" r="3.4" fill="#1a1230"/><path class="mc" d="M41 '+(cy-3)+' Q50 '+(cy+5+l)+' 59 '+(cy-3)+'" fill="none" stroke="#1a1230" stroke-width="3.2" stroke-linecap="round"/><ellipse class="mo" cx="50" cy="'+(cy+1)+'" rx="10" ry="8" fill="#1a1230"/></svg>'}
+function geo(f){f=f||0;const rx=25+f,ry=34+f*.42,cy=92-ry,top=cy-ry,g=1+f/90,hw=Math.max(50,rx+14),y0=Math.min(0,top-16*g);return {rx,ry,cy,top,g,hw,y0,fx:12+f*.6}}
+function mon(f){const r=v=>Math.round(v*10)/10,q=geo(f),{rx,ry,cy,top,g,hw,y0,fx}=q;
+ return '<svg viewBox="'+r(50-hw)+' '+r(y0)+' '+r(hw*2)+' '+r(100-y0)+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="'+r(50-fx)+'" cy="93" rx="9" ry="5" fill="var(--mon)"/><ellipse cx="'+r(50+fx)+'" cy="93" rx="9" ry="5" fill="var(--mon)"/><ellipse cx="50" cy="'+r(cy)+'" rx="'+r(rx)+'" ry="'+r(ry)+'" fill="var(--mon)"/><ellipse cx="50" cy="'+r(cy+ry*.41)+'" rx="'+r(rx*.7)+'" ry="'+r(ry*.5)+'" fill="var(--mon2)"/>'+
+ '<g transform="translate(50 '+r(top+6*g)+') scale('+r(g*100)/100+') translate(-50 -30)"><path d="M30 30 L33 11 L45 26Z M70 30 L67 11 L55 26Z" fill="var(--mon)"/><circle cx="41" cy="43" r="7.5" fill="#fff"/><circle cx="59" cy="43" r="7.5" fill="#fff"/><circle cx="42" cy="44" r="3.4" fill="#1a1230"/><circle cx="58" cy="44" r="3.4" fill="#1a1230"/><path class="mc" d="M41 55 Q50 '+r(63+Math.min(f,60)*.05)+' 59 55" fill="none" stroke="#1a1230" stroke-width="3.2" stroke-linecap="round"/><ellipse class="mo" cx="50" cy="59" rx="10" ry="8" fill="#1a1230"/></g></svg>'}
+// Fatness never stops: it grows with every GB eaten (on a log curve, so tiny files still show and huge ones keep adding), plus a little for every delete.
+function fatOf(gb,n){return 14*Math.log(1+gb*300)+2*n}
+// On screen he grows taller and wider until he fills his corner, then keeps getting rounder inside it.
+function sizeMon(f){const q=geo(f),asp=q.hw*2/(100-q.y0),room=Math.max(48,($('app').clientWidth||320)*.36),h=Math.min(46+f*.3,84),w=Math.min(h*asp,room),el=$('bsvg');el.style.width=Math.round(w)+'px';el.style.height=Math.round(Math.min(h,w/asp))+'px'}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const size=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':b>=1e6?(b/1e6).toFixed(1)+' MB':b>=1e3?Math.round(b/1e3)+' KB':b+' bytes';
@@ -240,10 +247,10 @@ function build(c,under){const d=document.createElement('div');
  return d}
 function status(){const done=Object.keys(dec).length,t=cards.length;
  $('count').textContent=done+' of '+t+' decided'+(queue.length?' · '+queue.length+' to go':'');$('fill').style.width=(t?done/t*100:0)+'%';$('undo').disabled=!hist.length;
- const nd=Object.values(dec).filter(x=>x.choice==='delete').length;let gb=0;for(const id in dec)if(dec[id].choice==='delete')gb+=(byId[id]?.items||[]).reduce((s,x)=>s+(x.bytes||0),0);gb/=1e9;$('bsvg').innerHTML=mon(Math.min(Math.ceil(nd/8),3));$('bn').hidden=false;$('bn').textContent=gbs(gb);$('fill').classList.toggle('near',t&&done/t>=.75)}
+ const nd=Object.values(dec).filter(x=>x.choice==='delete').length;let gb=0;for(const id in dec)if(dec[id].choice==='delete')gb+=(byId[id]?.items||[]).reduce((s,x)=>s+(x.bytes||0),0);gb/=1e9;const f=fatOf(gb,nd);$('bsvg').innerHTML=mon(f);sizeMon(f);$('bn').hidden=false;$('bn').textContent=gbs(gb);$('fill').classList.toggle('near',t&&done/t>=.75)}
 function gulp(k){const b=$('belly');b.classList.remove('gulp','burp');void b.offsetWidth;b.classList.add(k)}
-function render(){const deck=$('deck');deck.innerHTML='';status();
- if(!queue.length){deck.innerHTML='<p class="msg">All done for now. Every choice is saved.</p>';openSheet(true);return null}
+function render(stay){const deck=$('deck');deck.innerHTML='';status();
+ if(!queue.length){deck.innerHTML='<p class="msg">All done for now. Every choice is saved.<br><button type="button" id="seeList" style="margin-top:14px;border:0;border-radius:99px;background:var(--tint);font-weight:700;padding:12px 18px;min-height:44px">See my choices</button></p>';$('seeList').addEventListener('click',()=>openSheet(true));if(!stay)openSheet(true);return null}
  if(queue[1])deck.appendChild(build(queue[1],true));const t=build(queue[0]);deck.appendChild(t);wire(t);return t}
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 function showHint(a,p){const h=$('hint'),fl=$('flood');$('belly').classList.toggle('hungry',a==='delete');if(!a){h.style.opacity=0;fl.style.opacity=0;return}
@@ -299,7 +306,7 @@ $('rows').addEventListener('change',e=>{const s=e.target.closest('select');if(!s
  if(!s.value&&!queue.includes(byId[id]))queue.push(byId[id]);status()});
 $('again').addEventListener('click',()=>{try{localStorage.removeItem(LS)}catch(e){}location.reload()});
 $('openList').addEventListener('click',()=>openSheet(false));$('belly').addEventListener('click',()=>openSheet(false));
-$('back').addEventListener('click',()=>{$('sheet').classList.remove('on');render()});
+$('back').addEventListener('click',()=>{$('sheet').classList.remove('on');render(true)});
 async function boot(){const data=JSON.parse(document.getElementById("cards").textContent);cards=data.cards;cards.forEach(c=>byId[c.id]=c);start(local())}
 let started=false;
 function start(d){if(started)return;started=true;dec={};for(const id in d)if(byId[id]&&d[id]?.choice)dec[id]={...d[id]};saveLocal();
