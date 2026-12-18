@@ -88,7 +88,7 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 .pad [data-a=check]{grid-area:chk;background:var(--chk);--xd:var(--chk-d)}
 .pad [data-a=skip]{grid-area:skip;background:var(--tint);--xd:var(--line)}
 .pad #undo{grid-area:undo;background:none;color:var(--soft)}
-.pad #undo:disabled{opacity:.35}
+.pad #undo:disabled{opacity:.35}.pad [data-a]:disabled{opacity:.3;box-shadow:none;transform:none;cursor:default}
 .sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column;max-width:520px;margin:0 auto;padding:calc(14px + var(--sat)) 16px calc(16px + var(--sab))}
 .sheet.on{display:flex}
 .sheet h2{font:800 32px/1.05 var(--fd);letter-spacing:-.02em;margin:6px 0 6px}
@@ -282,7 +282,7 @@ function status(){const done=Object.keys(dec).length,t=cards.length;
  const nd=Object.values(dec).filter(x=>x.choice==='delete').length;let gb=0;for(const id in dec)if(dec[id].choice==='delete')gb+=(byId[id]?.items||[]).reduce((s,x)=>s+(x.bytes||0),0);gb/=1e9;const f=fatOf(gb,nd);$('bsvg').innerHTML=mon(f);sizeMon(f,nd,gb);$('bn').hidden=false;$('bn').textContent=gbs(gb);$('fill').classList.toggle('near',t&&done/t>=.75)}
 let tT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),3200)}
 function gulp(k){const b=$('belly');b.classList.remove('gulp','burp');void b.offsetWidth;b.classList.add(k)}
-function render(stay){const deck=$('deck');deck.innerHTML='';status();
+function render(stay){const deck=$('deck');deck.innerHTML='';status();document.querySelectorAll('.pad [data-a]').forEach(b=>b.disabled=!queue.length);
  if(!queue.length){deck.innerHTML='<p class="msg">All done for now. Every choice is saved.<br><button type="button" id="seeList" style="margin-top:14px;border:0;border-radius:99px;background:var(--tint);font-weight:700;padding:12px 18px;min-height:44px">See my choices</button></p>';$('seeList').addEventListener('click',()=>openSheet(true));if(!stay)openSheet(true);return null}
  if(queue[1])deck.appendChild(build(queue[1],true));const t=build(queue[0]);deck.appendChild(t);wire(t);deck.querySelectorAll('.fc').forEach(fit);return t}
 // Hide any line that would only half show above More, so nothing looks cut off. More shows everything.
