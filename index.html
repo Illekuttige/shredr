@@ -182,14 +182,14 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <label><input type="checkbox" value="return labels and receipts for things already sent back and refunded">Returns that are already sent back and refunded</label>
 <label><input type="checkbox" value="plane, train and event tickets for trips and events that are over">Plane, train and event tickets for trips that are over</label>
 <label><input type="checkbox" value="delivery and order confirmations for things that already arrived">Delivery confirmations for things that already arrived</label>
-<form class="addf" data-list="tDel"><input type="text" placeholder="Add your own, like school notes" aria-label="Your own rule for deleting" autocomplete="off"><button type="submit">Add</button></form></div>
-<h3>Always keep</h3><div class="ticks" id="tKeep">
+<form class="addf" data-list="tDel"><input type="text" placeholder="Like school notes from last year" aria-label="Your own rule for deleting" autocomplete="off"><button type="submit">Add</button></form></div>
+<h3>Always suggest Keep</h3><div class="ticks" id="tKeep">
 <label><input type="checkbox" value="passwords, keys and sign in files" checked>Passwords, keys and sign in files</label>
 <label><input type="checkbox" value="money, tax, bank and invoice files" checked>Money, tax and invoices</label>
 <label><input type="checkbox" value="contracts and signed documents" checked>Contracts and signed documents</label>
 <label><input type="checkbox" value="client work that is not backed up" checked>Client work that isn't backed up</label>
 <label><input type="checkbox" value="personal photos and videos that are the only copy" checked>Photos and videos that are the only copy</label>
-<form class="addf" data-list="tKeep"><input type="text" placeholder="Add your own, like dog photos" aria-label="Your own rule for keeping" autocomplete="off"><button type="submit">Add</button></form></div>
+<form class="addf" data-list="tKeep"><input type="text" placeholder="Like photos of my dog" aria-label="Your own rule for keeping" autocomplete="off"><button type="submit">Add</button></form></div>
 </div>
 <button type="button" class="go" data-to="prompt">Next</button></div>
 <div class="start setup off" id="prompt"><button type="button" class="bk" data-to="rules" aria-label="Back">←</button>
@@ -294,7 +294,7 @@ function showHint(a,p){const h=$('hint'),fl=$('flood');$('belly').classList.togg
 function eatT(el){const p=el.style.transform;el.style.transform='';const c=el.getBoundingClientRect(),m=$('belly').getBoundingClientRect();el.style.transform=p;return 'translate('+Math.round(m.left+m.width/2-(c.left+c.width/2))+'px,'+Math.round(m.top+m.height/2-(c.top+c.height/2))+'px) rotate(-24deg) scale(.04)'}
 function exitT(a,el){if(a==='delete'&&el)return eatT(el);return {delete:'translate(-130%,-4%) rotate(-12deg)',keep:'translate(130%,-4%) rotate(12deg)',archive:'translate(0,120%) scale(.85,.4)',skip:'translate(0,-125%)',check:'scale(.2)'}[a]}
 function commit(a,el,from){if(busy||!queue.length)return;busy=true;const c=queue[0];showHint(a,1);
- if(a==='check'&&!el.querySelector('.stamp')){el.style.transform=from||'';el.insertAdjacentHTML('beforeend','<div class="stamp" role="status"><i>✓</i><b>Added to your AI\'s list</b><span>It looks into this properly when you send your choices back.</span></div>');showHint(null);setTimeout(()=>{busy=false;commit(a,el,from)},RM.matches?600:1400);return}
+ if(a==='check'&&!el.querySelector('.stamp')){el.style.transform=from||'';el.insertAdjacentHTML('beforeend','<div class="stamp" role="status"><b>Added to AI\'s list</b></div>');showHint(null);setTimeout(()=>{busy=false;commit(a,el,from)},RM.matches?500:700);return}
  const an=el.animate([{transform:from||'none',opacity:1},{transform:exitT(a,el),opacity:a==='skip'||a==='check'?0:a==='delete'?.6:.9}],{duration:RM.matches?1:a==='delete'?420:280,easing:a==='delete'?'cubic-bezier(.5,0,.75,.2)':'cubic-bezier(.4,0,.8,.3)',fill:'forwards'});
  an.onfinish=()=>{showHint(null);queue.shift();
   if(a==='skip'){c._skipped=true;queue.push(c);hist.push({id:c.id,a,prev:null})}
@@ -377,7 +377,7 @@ Rules:
 3. If a folder name is unclear, ask me which folder I mean before you start.
 4. Make one card for each thing worth deciding on. Put exact copies and near identical files on one card. List only the files to delete in items, and name the file you keep in why.
 5. Recommend delete only for: ${d.join('; ')||'nothing'}.
-6. Always keep: ${k.join('; ')||'nothing'}. Do not open password, key or bank files. Just count them and tell me how many you skipped.
+6. Always suggest keep for: ${k.join('; ')||'nothing'}. Do not open password, key or bank files. Just count them and tell me how many you skipped.
 7. If you are not sure, recommend check. Never use "not opened in a while" as the only reason.
 8. recommendation is one of: delete, keep, archive, check.
 
