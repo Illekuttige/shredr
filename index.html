@@ -154,7 +154,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .infop ul{margin:0;padding:0 0 0 18px;display:grid;gap:7px;font-size:14px;line-height:1.35;font-weight:500;color:var(--soft)}
 .infox{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:var(--tint);font-size:14px;font-weight:700}
 @media (min-width:700px){.setup .go{max-width:none;margin-top:10px}}
-.stamp{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:#ffc64a;border-radius:inherit;animation:stampin .22s ease-out}.stamp i{width:52px;height:52px;border-radius:50%;background:#0e1116;color:#ffc64a;display:grid;place-items:center;font:800 26px/1 var(--fd);font-style:normal}.stamp b{font:800 24px/1.1 var(--fd);color:#0e1116}.stamp span{font-size:15px;line-height:1.35;font-weight:600;color:#3a2a00;max-width:260px}@keyframes stampin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.stamp{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:#ffc64a;border-radius:inherit;animation:stampin .22s ease-out}.stamp i{width:52px;height:52px;border-radius:50%;background:#0e1116;color:#ffc64a;display:grid;place-items:center;font:800 26px/1 var(--fd);font-style:normal}.stamp b{font:800 24px/1.15 var(--fd);color:#0e1116;text-wrap:balance;max-width:320px}.stamp span{font-size:15px;line-height:1.35;font-weight:600;color:#3a2a00;max-width:260px}@keyframes stampin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .fc:not(.open) .body .cut{visibility:hidden}
 @media (max-height:700px){.pics{height:27%}}
 @media (max-height:620px){.pics{height:23%}}
@@ -297,7 +297,7 @@ function showHint(a,p){const h=$('hint'),fl=$('flood');$('belly').classList.togg
 function eatT(el){const p=el.style.transform;el.style.transform='';const c=el.getBoundingClientRect(),m=$('belly').getBoundingClientRect();el.style.transform=p;return 'translate('+Math.round(m.left+m.width/2-(c.left+c.width/2))+'px,'+Math.round(m.top+m.height/2-(c.top+c.height/2))+'px) rotate(-24deg) scale(.04)'}
 function exitT(a,el){if(a==='delete'&&el)return eatT(el);return {delete:'translate(-130%,-4%) rotate(-12deg)',keep:'translate(130%,-4%) rotate(12deg)',archive:'translate(0,120%) scale(.85,.4)',skip:'translate(0,-125%)',check:'scale(.2)'}[a]}
 function commit(a,el,from){if(busy||!queue.length)return;busy=true;const c=queue[0];showHint(a,1);
- if(a==='check'&&!el.querySelector('.stamp')){el.style.transform=from||'';el.insertAdjacentHTML('beforeend','<div class="stamp" role="status"><b>Added to AI\'s list</b></div>');showHint(null);setTimeout(()=>{busy=false;commit(a,el,from)},RM.matches?500:700);return}
+ if(a==='check'&&!el.querySelector('.stamp')){el.style.transform=from||'';el.insertAdjacentHTML('beforeend','<div class="stamp" role="status"><b>Your AI will look into this again</b></div>');showHint(null);setTimeout(()=>{busy=false;commit(a,el,from)},RM.matches?500:700);return}
  const an=el.animate([{transform:from||'none',opacity:1},{transform:exitT(a,el),opacity:a==='skip'||a==='check'?0:a==='delete'?.6:.9}],{duration:RM.matches?1:a==='delete'?420:280,easing:a==='delete'?'cubic-bezier(.5,0,.75,.2)':'cubic-bezier(.4,0,.8,.3)',fill:'forwards'});
  an.onfinish=()=>{showHint(null);queue.shift();
   if(a==='skip'){c._skipped=true;queue.push(c);hist.push({id:c.id,a,prev:null})}
