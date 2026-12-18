@@ -167,18 +167,20 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .sbar{position:absolute;width:5px;border-radius:3px;background:rgba(14,17,22,.12);pointer-events:none;z-index:4}
 .sbar i{position:absolute;left:0;right:0;border-radius:3px;background:rgba(14,17,22,.55)}
 .sbar.off{display:none}
+.setup .stepn{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:0 0 4px}
+.setup .stp h3:first-child{margin-top:4px}
 </style></head>
 <body>
 <div class="start" id="start"><div class="br"><span id="smon"></span>shredr</div>
 <h1>Tidy your computer like you swipe through Tinder.</h1>
 <ol class="how"><li><i>1</i><span><b>Your own AI</b> looks through the folders you pick and makes a card for each thing.</span></li><li><i>2</i><span><b>Open the cards here.</b> They stay on your device. We never see your files.</span></li><li><i>3</i><span><b>Swipe freely.</b> Nothing's deleted yet.</span></li><li><i>4</i><span><b>Paste your choices back</b> to your AI. It goes through the deletes with you, double checks them if you like, then clears them.</span></li></ol>
 <div class="gos"><button type="button" class="go" id="go">Try it with 7 practice files</button><button type="button" class="go sec" id="own">Use my own files</button></div></div>
-<div class="start setup off" id="rules"><button type="button" class="bk" data-to="start" aria-label="Back">←</button>
-<h2>Your rules</h2><p class="sub">Your AI follows these. A tick means it looks for this. It never deletes anything itself.</p>
+<div class="start setup off" id="rules"><button type="button" class="bk" id="rBack" aria-label="Back">←</button>
+<p class="stepn" id="rStep">Step 1 of 3</p><h2>Your rules</h2><p class="sub">Your AI follows these. A tick means it looks for this. It never deletes anything itself.</p>
 <div class="scroll">
-<h3>Look in</h3><div class="ticks" id="tFolders">
-<label><input type="checkbox" value="Downloads" checked>Downloads</label><label><input type="checkbox" value="Desktop" checked>Desktop</label><label><input type="checkbox" value="Documents">Documents</label><label><input type="checkbox" value="Pictures">Pictures</label><label><input type="checkbox" value="Movies">Movies</label><form class="addf own" id="addF"><textarea rows="1" id="addName" placeholder="Add any folder, like Old projects" aria-label="Folder name" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form><p class="hintf">Just type the folder name. Your AI will find it and check with you.</p></div>
-<h3>Suggest deleting</h3><div class="ticks" id="tDel">
+<section class="stp" data-n="1"><h3>Look in</h3><div class="ticks" id="tFolders">
+<label><input type="checkbox" value="Downloads" checked>Downloads</label><label><input type="checkbox" value="Desktop" checked>Desktop</label><label><input type="checkbox" value="Documents">Documents</label><label><input type="checkbox" value="Pictures">Pictures</label><label><input type="checkbox" value="Movies">Movies</label><form class="addf own" id="addF"><textarea rows="1" id="addName" placeholder="Add any folder, like Old projects" aria-label="Folder name" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form><p class="hintf">Just type the folder name. Your AI will find it and check with you.</p></div></section>
+<section class="stp" data-n="2" hidden><h3>Suggest deleting</h3><div class="ticks" id="tDel">
 <label><input type="checkbox" value="exact copies, when the original is kept" checked>Exact copies, when the original is kept</label>
 <label><input type="checkbox" value="near identical photos and screenshots (keep the best quality one)" checked>Near identical photos and screenshots, keeping the best quality one</label>
 <label><input type="checkbox" value="half finished downloads, when the full file is there" checked>Half finished downloads, when the full file is there</label>
@@ -190,16 +192,16 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <label><input type="checkbox" value="return labels and receipts for things already sent back and refunded">Returns that are already sent back and refunded</label>
 <label><input type="checkbox" value="plane, train and event tickets for trips and events that are over">Plane, train and event tickets for trips that are over</label>
 <label><input type="checkbox" value="delivery and order confirmations for things that already arrived">Delivery confirmations for things that already arrived</label>
-<form class="addf own" data-list="tDel"><textarea rows="1" placeholder="Add your own, like school notes from last year" aria-label="Your own rule for deleting" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form></div>
-<h3>Always suggest Keep</h3><div class="ticks" id="tKeep">
+<form class="addf own" data-list="tDel"><textarea rows="1" placeholder="Add your own, like school notes from last year" aria-label="Your own rule for deleting" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form></div></section>
+<section class="stp" data-n="3" hidden><h3>Always suggest Keep</h3><div class="ticks" id="tKeep">
 <label><input type="checkbox" value="passwords, keys and sign in files" checked>Passwords, keys and sign in files</label>
 <label><input type="checkbox" value="money, tax, bank and invoice files" checked>Money, tax and invoices</label>
 <label><input type="checkbox" value="contracts and signed documents" checked>Contracts and signed documents</label>
 <label><input type="checkbox" value="client work that is not backed up" checked>Client work that isn't backed up</label>
 <label><input type="checkbox" value="personal photos and videos that are the only copy" checked>Photos and videos that are the only copy</label>
-<form class="addf own" data-list="tKeep"><textarea rows="1" placeholder="Add your own, like photos of my dog" aria-label="Your own rule for keeping" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form></div>
+<form class="addf own" data-list="tKeep"><textarea rows="1" placeholder="Add your own, like photos of my dog" aria-label="Your own rule for keeping" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form></div></section>
 </div>
-<button type="button" class="go" data-to="prompt">Next</button></div>
+<button type="button" class="go" id="rNext">Next</button></div>
 <div class="start setup off" id="prompt"><button type="button" class="bk" data-to="rules" aria-label="Back">←</button>
 <h2>Copy this to your AI</h2><p class="sub">Use an AI that can see your files, like Claude or ChatGPT on your computer. It only looks. It saves a cards file for you to open here.</p>
 <div class="scroll"><pre class="ptext" id="ptext"></pre></div>
@@ -408,8 +410,12 @@ b.style.top=(sc.offsetTop+4)+'px';b.style.height=(h-8)+'px';b.style.left=(sc.off
 const th=Math.max(28,(h-8)*h/H),y=(h-8-th)*sc.scrollTop/(H-h);b.firstChild.style.height=th+'px';b.firstChild.style.top=y+'px'})}
 addEventListener('resize',bars);
 document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.to)));
-$('own').addEventListener('click',()=>{show('rules');fitHints()});
-$('mine').addEventListener('click',()=>{$('sheet').classList.remove('on');show('rules');fitHints()});
+// Your rules is three steps: Look in, Suggest deleting, Always suggest Keep.
+let rStep=1;function setStep(n){rStep=n;document.querySelectorAll('#rules .stp').forEach(x=>x.hidden=+x.dataset.n!==n);$('rStep').textContent='Step '+n+' of 3';$('rNext').textContent='Next';const sc=document.querySelector('#rules .scroll');sc.scrollTop=0;fitHints()}
+$('rNext').addEventListener('click',()=>{if(rStep<3)setStep(rStep+1);else show('prompt')});
+$('rBack').addEventListener('click',()=>{if(rStep>1)setStep(rStep-1);else show('start')});
+$('own').addEventListener('click',()=>{show('rules');setStep(1)});
+$('mine').addEventListener('click',()=>{$('sheet').classList.remove('on');show('rules');setStep(1)});
 function copyText(t,b,done){const ok=()=>{const o=b.textContent;b.textContent=done;setTimeout(()=>b.textContent=o,2200)};
  try{navigator.clipboard.writeText(t).then(ok,()=>{fallback(t);ok()})}catch(e){fallback(t);ok()}}
 function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
