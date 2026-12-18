@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shredr · try it</title>
-<meta name="claude:search" content="A phone swipe app for clearing digital clutter. Each card is one file or set of files with a big coloured recommendation word, what it is and one reason. Swipe left to delete, right to keep, down to archive, up to skip, or tap Look into it. Practice version with made-up files. Nothing is deleted.">
+<meta name="claude:search" content="A phone swipe app for clearing digital clutter. Each card is one file or set of files with a big coloured recommendation word, what it is and one reason. Swipe left to delete, right to keep, down to archive, up to skip, or tap Investigate further. Practice version with made-up files. Nothing is deleted.">
 <meta property="og:title" content="Shredr"><meta name="description" content="Clear out your computer by swiping. Practice version with made-up files.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -78,14 +78,14 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 .x .f{font-size:13px;color:var(--soft);word-break:break-word}
 .fc.open .x{display:block}.fc.open .pics{height:90px}.fc.open .rw{font-size:28px;margin:6px 0 4px}.fc.open .what{font-size:17px}
 .morebtn{align-self:center;flex:none;margin:6px 0 12px;border:0;background:var(--panel);font-size:14px;font-weight:600;border-radius:99px;padding:0 22px;min-height:40px}
-.pad{flex:none;display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:"undo skip ." "del chk keep" ". arc .";gap:8px;position:relative;z-index:3}
+.pad{flex:none;display:grid;grid-template-columns:1fr 1.45fr 1fr;grid-template-areas:"undo skip ." "del chk keep" ". arc .";gap:8px;position:relative;z-index:3}
 .pad button{min-height:44px;border:0;border-radius:16px;font-size:14px;font-weight:700;color:#0e1116;padding:0 4px}
 .pad [data-a]{box-shadow:0 4px 0 var(--xd)}
 .pad [data-a]:active{transform:translateY(3px);box-shadow:0 1px 0 var(--xd)}
 .pad [data-a=delete]{grid-area:del;background:var(--del);--xd:var(--del-d)}
 .pad [data-a=keep]{grid-area:keep;background:var(--keep);--xd:var(--keep-d)}
 .pad [data-a=archive]{grid-area:arc;background:var(--arc);--xd:var(--arc-d)}
-.pad [data-a=check]{grid-area:chk;background:var(--chk);--xd:var(--chk-d)}
+.pad [data-a=check]{grid-area:chk;white-space:nowrap;background:var(--chk);--xd:var(--chk-d)}
 .pad [data-a=skip]{grid-area:skip;background:var(--tint);--xd:var(--line)}
 .pad #undo{grid-area:undo;background:none;color:var(--soft)}
 .pad #undo:disabled{opacity:.35}.pad [data-a]:disabled{opacity:.3;box-shadow:none;transform:none;cursor:default}
@@ -217,7 +217,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
     <button type="button" id="undo" disabled>↩ Undo</button>
     <button type="button" data-a="skip">↑ Skip</button>
     <button type="button" data-a="delete">← Delete</button>
-    <button type="button" data-a="check">Look into it</button>
+    <button type="button" data-a="check">Investigate further</button>
     <button type="button" data-a="keep">Keep →</button>
     <button type="button" data-a="archive">↓ Archive</button>
   </div>
@@ -236,7 +236,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <script>
 {
 const $=i=>document.getElementById(i);
-const A={delete:{w:'Delete',c:'dv',v:'--del',ar:'← '},keep:{w:'Keep',c:'kv',v:'--keep',ar:'→ '},archive:{w:'Archive',c:'av',v:'--arc',ar:'↓ '},check:{w:'Look into it',c:'cv',v:'--chk',ar:''},skip:{w:'Skip',c:'',v:'--tint',ar:'↑ '}};
+const A={delete:{w:'Delete',c:'dv',v:'--del',ar:'← '},keep:{w:'Keep',c:'kv',v:'--keep',ar:'→ '},archive:{w:'Archive',c:'av',v:'--arc',ar:'↓ '},check:{w:'Investigate further',c:'cv',v:'--chk',ar:''},skip:{w:'Skip',c:'',v:'--tint',ar:'↑ '}};
 function geo(f){f=f||0;const rx=25+f,ry=34+f*.42,cy=92-ry,top=cy-ry,g=1+f/90,hw=Math.max(50,rx+14),y0=Math.min(0,top-16*g);return {rx,ry,cy,top,g,hw,y0,fx:12+f*.6}}
 function mon(f){const r=v=>Math.round(v*10)/10,q=geo(f),{rx,ry,cy,top,g,hw,y0,fx}=q;
  return '<svg viewBox="'+r(50-hw)+' '+r(y0)+' '+r(hw*2)+' '+r(100-y0)+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="'+r(50-fx)+'" cy="93" rx="9" ry="5" fill="var(--mon)"/><ellipse cx="'+r(50+fx)+'" cy="93" rx="9" ry="5" fill="var(--mon)"/><ellipse cx="50" cy="'+r(cy)+'" rx="'+r(rx)+'" ry="'+r(ry)+'" fill="var(--mon)"/><ellipse cx="50" cy="'+r(cy+ry*.41)+'" rx="'+r(rx*.7)+'" ry="'+r(ry*.5)+'" fill="var(--mon2)"/>'+
@@ -422,11 +422,11 @@ $('copyC').addEventListener('click',e=>{const by={delete:[],archive:[],check:[],
 ${dbl?'Before deleting anything, double check each delete: confirm the other copy it mentions still exists and opens. If the check is fine, delete it. If you find otherwise, do not delete it and tell me.':'Delete the ones on the delete list.'}
 Move deleted files to the Bin, not permanently, so I can get them back.
 Archive: move them into a folder called Archive, keeping their names.
-Look into it: look into them further and tell me what you find.
+Investigate further: look into them properly and tell me what you find.
 Keep: leave them alone.
 Show me the list before you start, and tell me what you did at the end.
 
-${[['DELETE','delete'],['ARCHIVE','archive'],['LOOK INTO IT','check'],['KEEP','keep']].filter(([,k])=>by[k].length).map(([h,k])=>h+' ('+by[k].length+')\n'+by[k].map(line).join('\n')).join('\n\n')}`;
+${[['DELETE','delete'],['ARCHIVE','archive'],['INVESTIGATE FURTHER','check'],['KEEP','keep']].filter(([,k])=>by[k].length).map(([h,k])=>h+' ('+by[k].length+')\n'+by[k].map(line).join('\n')).join('\n\n')}`;
  copyText(t,e.currentTarget,'Copied. Paste it into your AI')});
 
 
