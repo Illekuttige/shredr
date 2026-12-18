@@ -144,6 +144,14 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 @media (max-height:700px){.start:not(.setup) h1{font-size:clamp(28px,8vw,34px);margin:18px 0 14px}.how{gap:9px}.how li{font-size:15px}.how i{width:34px;height:34px}.how li{grid-template-columns:34px 1fr}.gos{gap:10px;padding-top:14px}.start .go{min-height:50px}}
 @media (max-height:620px){.start:not(.setup){padding-top:calc(14px + var(--sat));padding-bottom:calc(16px + var(--sab))}.start .br{font-size:22px}.start .br span{width:36px;height:36px}.start:not(.setup) h1{font-size:28px;margin:12px 0 10px}.how{gap:7px}.how li{font-size:14.5px;line-height:1.25}.gos{gap:9px;padding-top:10px}.start .go{min-height:48px}.setup{padding-top:calc(62px + var(--sat))}.setup h2{font-size:26px}.setup .sub{font-size:14px;margin-bottom:8px}.setup .bk{top:calc(12px + var(--sat))}.step2{margin-top:10px;padding:8px 12px;font-size:14px}.setup .go{margin-top:8px}.setup .fine{margin-top:6px}}
 @media (max-height:570px){.start .br{font-size:20px}.start .br span{width:30px;height:30px}.start:not(.setup) h1{font-size:25px;margin:8px 0 8px}.how{gap:6px}.how li{font-size:14px}.how i{width:30px;height:30px;font-size:16px}.how li{grid-template-columns:30px 1fr;gap:10px}.start .go{min-height:46px;font-size:16px}.setup{padding-top:calc(56px + var(--sat))}.setup h2{font-size:24px}.setup .sub{font-size:13px;line-height:1.3}.step2{font-size:13px}.setup .fine{font-size:12.5px}}
+.info{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:6px;vertical-align:-5px;border-radius:50%;border:1.5px solid var(--soft);background:none;color:var(--soft);font:italic 700 13px/1 Georgia,serif;padding:0;position:relative}
+.info::before{content:"";position:absolute;inset:-11px}
+.info[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.infop{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));z-index:40;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px 12px;box-shadow:0 10px 40px rgba(14,17,22,.28);overflow-y:auto;text-align:left}
+.infop[hidden]{display:none}
+.infop h4{margin:0 30px 8px 0;font:800 18px/1.2 var(--fd)}
+.infop ul{margin:0;padding:0 0 0 18px;display:grid;gap:7px;font-size:14px;line-height:1.35;font-weight:500;color:var(--soft)}
+.infox{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:var(--tint);font-size:14px;font-weight:700}
 </style></head>
 <body>
 <div class="start" id="start"><div class="br"><span id="smon"></span>shredr</div>
@@ -177,7 +185,13 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <button type="button" class="go blue" id="copyP">Copy the prompt</button>
 <div class="step2"><b>When your AI says it's ready</b>, tap below and pick <b>shredr-cards.json</b> from your Desktop.</div>
 <label class="go filebtn">Load my custom cards<input type="file" id="file" accept=".json,application/json"></label>
-<p class="sub fine" id="fileMsg">Your cards open here in your browser. Nothing is uploaded. We never see your files.</p></div>
+<p class="sub fine"><span id="fileMsg">Your cards open here in your browser. Nothing is uploaded. We never see your files.</span><button type="button" class="info" id="infoB" aria-label="How your files stay private" aria-expanded="false" aria-controls="infoP">i</button></p>
+<div class="infop" id="infoP" role="dialog" aria-label="How your files stay private" hidden><button type="button" class="infox" id="infoX" aria-label="Close">✕</button><h4>How your files stay private</h4><ul>
+<li>Your own AI looks through your files, on your own computer. Shredr never sees them.</li>
+<li>When you load your cards file, your browser opens it right here. It is never uploaded and never sent anywhere.</li>
+<li>Your choices are saved only in this browser, on this device.</li>
+<li>When you copy your choices, they go to your clipboard. You paste them into your AI yourself.</li>
+<li>The page is hosted on GitHub. It loads its fonts from Google and counts visits with an anonymous counter. None of them ever get your cards or your files.</li></ul></div></div>
 <div class="flood" id="flood"></div>
 <div id="app">
   <div class="top"><button type="button" class="belly" id="belly" aria-label="Your choices"><span id="bsvg"></span><span class="n" id="bn" hidden>0</span></button><div class="prog"><b id="count">Loading your cards</b><div class="track"><div class="fill" id="fill"></div></div></div><span class="sync" id="sync" style="background:var(--tint)">Practice</span><button type="button" class="list" id="openList" aria-label="Your choices">☰</button>
@@ -392,6 +406,17 @@ ${[['DELETE','delete'],['ARCHIVE','archive'],['LOOK INTO IT','check'],['KEEP','k
 $('addF').addEventListener('submit',e=>{e.preventDefault();const v=$('addName').value.trim().replace(/[<>"]/g,'').slice(0,80);if(!v)return;
  const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked>';l.firstChild.value=v;l.append(v);l.firstChild.addEventListener('change',buildPrompt);
  $('addF').before(l);$('addName').value=''});
+{const b=$('infoB'),pnl=$('infoP');let hov=false,t=0;
+ const set=o=>{if(o){const r=b.getBoundingClientRect();pnl.style.bottom=Math.round(innerHeight-r.top+8)+'px';pnl.style.maxHeight=Math.round(r.top-16)+'px'}pnl.hidden=!o;b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',e=>{e.stopPropagation();clearTimeout(t);if(hov){hov=false;set(true)}else set(pnl.hidden)});
+ $('infoX').addEventListener('click',()=>{set(false);b.focus()});
+ const fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const enter=()=>{if(!fine.matches)return;clearTimeout(t);if(pnl.hidden){hov=true;set(true)}};
+ const leave=()=>{if(!fine.matches||!hov)return;t=setTimeout(()=>{hov=false;set(false)},250)};
+ [b,pnl].forEach(x=>{x.addEventListener('mouseenter',enter);x.addEventListener('mouseleave',leave)});
+ document.addEventListener('click',e=>{if(!pnl.hidden&&!pnl.contains(e.target)&&e.target!==b)set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pnl.hidden){set(false);b.focus()}});
+ document.querySelectorAll('[data-to]').forEach(x=>x.addEventListener('click',()=>set(false)))}
 $('smon').innerHTML=mon(0);$('go').addEventListener('click',()=>$('start').classList.add('off'));
 }
 </script>
