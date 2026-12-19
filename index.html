@@ -175,7 +175,12 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .setup .stp .ticks{border-top:4px solid var(--sc)}
 .priv{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;flex:none;font-size:14px;font-weight:600;color:var(--soft)}
 .priv svg{width:14px;height:14px;flex:none}
-.lk svg{width:13px;height:13px;vertical-align:-1px;margin-right:5px}
+#prompt p.fine{display:flex;align-items:center;justify-content:center;gap:6px}
+#prompt p.fine .lk{flex:none;display:flex}
+#prompt p.fine .lk[hidden]{display:none}
+#fileMsg{text-wrap:balance;min-width:0}
+#prompt p.fine .info{flex:none;margin-left:0;vertical-align:0}
+.lk svg{width:13px;height:13px}
 </style></head>
 <body>
 <div class="start" id="start"><div class="br"><span id="smon"></span>shredr</div>
@@ -409,13 +414,16 @@ addEventListener('resize',fitHints);try{document.fonts.ready.then(fitHints);docu
 document.querySelectorAll('.addf.own textarea').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.form.requestSubmit()}}));
 document.querySelectorAll('form.addf[data-list]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const t=f.querySelector('textarea'),v=t.value.trim().replace(/\s+/g,' ').replace(/[<>"]/g,'').slice(0,120);if(!v)return;
  const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked>';l.firstChild.value=v;l.append(v);l.firstChild.addEventListener('change',buildPrompt);f.before(l);t.value='';fitHints();buildPrompt()}));
-function show(id){if(id)showHint(null);['start','rules','prompt'].forEach(x=>$(x).classList.toggle('off',x!==id));if(id==='prompt')buildPrompt();if(id==='rules')fitHints();requestAnimationFrame(bars)}
+function show(id){if(id)showHint(null);['start','rules','prompt'].forEach(x=>$(x).classList.toggle('off',x!==id));if(id==='prompt'){buildPrompt();requestAnimationFrame(fitFine)}if(id==='rules')fitHints();requestAnimationFrame(bars)}
 // Always visible scroll bar for the setup lists, since phones hide the real one until you scroll.
 function bars(){document.querySelectorAll('.setup .scroll').forEach(sc=>{const par=sc.parentElement;if(getComputedStyle(par).position==='static')par.style.position='relative';let b=sc._bar;if(!b){b=document.createElement('div');b.className='sbar';b.innerHTML='<i></i>';par.appendChild(b);sc._bar=b;sc.addEventListener('scroll',bars,{passive:true})}
 const h=sc.clientHeight,H=sc.scrollHeight;if(!h||H<=h+2){b.classList.add('off');return}b.classList.remove('off');
 b.style.top=(sc.offsetTop+4)+'px';b.style.height=(h-8)+'px';b.style.left=(sc.offsetLeft+sc.offsetWidth+Math.min(8,Math.max(2,(par.clientWidth-sc.offsetLeft-sc.offsetWidth)/2-2)))+'px';
 const th=Math.max(28,(h-8)*h/H),y=(h-8-th)*sc.scrollTop/(H-h);b.firstChild.style.height=th+'px';b.firstChild.style.top=y+'px'})}
 addEventListener('resize',bars);
+// Shrink the privacy line's text box to its widest line, so the lock and i sit right next to the words.
+function fitFine(){const T=$('fileMsg');if(!T||!T.offsetParent)return;T.style.width='';const rg=document.createRange();rg.selectNodeContents(T);const w=Math.max(0,...[...rg.getClientRects()].map(r=>r.width));if(w)T.style.width=Math.ceil(w)+1+'px'}
+addEventListener('resize',fitFine);
 document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.to)));
 // Your rules is three steps: Look in, Suggest deleting, Always suggest Keep.
 let rStep=1;function setStep(n){rStep=n;document.querySelectorAll('#rules .stp').forEach(x=>x.hidden=+x.dataset.n!==n);$('rStep').textContent='Step '+n+' of 3';$('rSub').textContent=['Tick the places your AI should look in. It never deletes anything itself.','A tick means your AI will suggest deleting these. It never deletes anything itself.','A tick means your AI will always suggest Keep for these.'][n-1];$('rNext').textContent='Next';const sc=document.querySelector('#rules .scroll');sc.scrollTop=0;fitHints()}
@@ -435,7 +443,7 @@ $('file').addEventListener('change',async e=>{const fl=e.target.files[0];if(!fl)
  try{const j=JSON.parse(await fl.text());const list=Array.isArray(j)?j:j.cards;if(!Array.isArray(list)||!list.length)throw 0;
   cards=list.slice(0,2000).map(clean);byId={};cards.forEach(c=>byId[c.id]=c);LS='shredr-own-'+fl.name+'-'+cards.length;
   started=false;OWN=true;$('sheet').classList.remove('on');document.body.classList.add('own');$('again').textContent='Start again';hist=[];$('sync').textContent='Your files';start(local());show(null);$('start').classList.add('off')}
- catch(err){$('fileLk').hidden=true;m.textContent="That file isn't a Shredr cards file. Ask your AI to save it again in the format from the prompt."}
+ catch(err){$('fileLk').hidden=true;$('fileMsg').style.width='';m.textContent="That file isn't a Shredr cards file. Ask your AI to save it again in the format from the prompt."}
  e.target.value=''});
 $('copyC').addEventListener('click',e=>{const by={delete:[],archive:[],check:[],keep:[]};
  for(const id in dec){const c=byId[id];if(!c)continue;by[dec[id].choice]?.push(c)}
