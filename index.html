@@ -53,8 +53,8 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 #app{justify-content:center}
 @media (max-height:620px){.pics{height:26%}.rw{font-size:34px!important;margin:4px 0!important}.fc .why{font-size:14px}.pad{gap:5px}.pad button{min-height:40px}.deck{margin:4px 0 6px}}
 .flood{position:fixed;inset:0;opacity:0;pointer-events:none;z-index:0}
-.fc{position:absolute;inset:0;background:var(--card);border-radius:28px;box-shadow:0 3px 0 rgba(14,17,22,.08),0 14px 30px rgba(14,17,22,.16);overflow:hidden;display:flex;flex-direction:column;touch-action:none;will-change:transform;z-index:2}
-.fc.under{transform:scale(.94) translateY(12px);filter:brightness(.96);pointer-events:none;z-index:1}
+.fc{position:absolute;inset:0;background:var(--card);border-radius:28px;box-shadow:0 3px 0 rgba(14,17,22,.08),0 14px 30px rgba(14,17,22,.16);overflow:hidden;display:flex;flex-direction:column;touch-action:none;z-index:2}
+.fc.under{transform:scale(.94) translateY(12px);pointer-events:none;z-index:1}
 .pics{height:34%;flex:none;display:flex;gap:3px;background:#dfe3ea;overflow:hidden;transition:height .25s}
 .pics img{flex:1;height:100%;object-fit:cover;display:block;min-width:0}
 .pics .pc{flex:1;position:relative;min-width:0;display:block}.pics .pc img{width:100%;height:100%;object-fit:cover;display:block}.pics .pc b{position:absolute;left:6px;top:6px;background:rgba(14,17,22,.78);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis}
@@ -106,7 +106,7 @@ button:focus-visible{outline:3px solid #1d3fbf;outline-offset:2px}
 .cta .quiet{background:none;box-shadow:none;font-size:15px;font-weight:600;color:var(--soft);min-height:44px;text-decoration:underline;text-underline-offset:3px}
 body:not(.own) .ownonly,body.own .praconly{display:none}
 .cta .sec{background:none;box-shadow:inset 0 0 0 2px var(--soft)}
-.start{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:calc(26px + var(--sat)) 24px calc(28px + var(--sab))}
+.start{position:fixed;inset:0;z-index:30;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:calc(26px + var(--sat)) 24px calc(28px + var(--sab))}
 .start.off{display:none}
 .start .br{display:flex;align-items:center;gap:8px;font:800 26px/1 var(--fd);letter-spacing:-.02em}.start .br span{width:44px;height:44px;display:block}
 .start h1{font:800 clamp(32px,9vw,40px)/1.02 var(--fd);letter-spacing:-.02em;margin:34px 0 24px;text-wrap:balance}
@@ -408,7 +408,7 @@ addEventListener('resize',fitHints);try{document.fonts.ready.then(fitHints);docu
 document.querySelectorAll('.addf.own textarea').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.form.requestSubmit()}}));
 document.querySelectorAll('form.addf[data-list]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const t=f.querySelector('textarea'),v=t.value.trim().replace(/\s+/g,' ').replace(/[<>"]/g,'').slice(0,120);if(!v)return;
  const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked>';l.firstChild.value=v;l.append(v);l.firstChild.addEventListener('change',buildPrompt);f.before(l);t.value='';fitHints();buildPrompt()}));
-function show(id){['start','rules','prompt'].forEach(x=>$(x).classList.toggle('off',x!==id));if(id==='prompt')buildPrompt();if(id==='rules')fitHints();requestAnimationFrame(bars)}
+function show(id){if(id)showHint(null);['start','rules','prompt'].forEach(x=>$(x).classList.toggle('off',x!==id));if(id==='prompt')buildPrompt();if(id==='rules')fitHints();requestAnimationFrame(bars)}
 // Always visible scroll bar for the setup lists, since phones hide the real one until you scroll.
 function bars(){document.querySelectorAll('.setup .scroll').forEach(sc=>{const par=sc.parentElement;if(getComputedStyle(par).position==='static')par.style.position='relative';let b=sc._bar;if(!b){b=document.createElement('div');b.className='sbar';b.innerHTML='<i></i>';par.appendChild(b);sc._bar=b;sc.addEventListener('scroll',bars,{passive:true})}
 const h=sc.clientHeight,H=sc.scrollHeight;if(!h||H<=h+2){b.classList.add('off');return}b.classList.remove('off');
@@ -420,7 +420,7 @@ document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=
 let rStep=1;function setStep(n){rStep=n;document.querySelectorAll('#rules .stp').forEach(x=>x.hidden=+x.dataset.n!==n);$('rStep').textContent='Step '+n+' of 3';$('rSub').textContent=['Tick the places your AI should look in. It never deletes anything itself.','A tick means your AI will suggest deleting these. It never deletes anything itself.','A tick means your AI will always suggest Keep for these.'][n-1];$('rNext').textContent='Next';const sc=document.querySelector('#rules .scroll');sc.scrollTop=0;fitHints()}
 $('rNext').addEventListener('click',()=>{if(rStep<3)setStep(rStep+1);else show('prompt')});
 $('rBack').addEventListener('click',()=>{if(rStep>1)setStep(rStep-1);else show('start')});
-$('own').addEventListener('click',()=>{show('rules');setStep(1)});
+$('own').addEventListener('click',()=>{$('sheet').classList.remove('on');show('rules');setStep(1)});
 $('mine').addEventListener('click',()=>{$('sheet').classList.remove('on');show('rules');setStep(1)});
 function copyText(t,b,done){const ok=()=>{const o=b.textContent;b.textContent=done;setTimeout(()=>b.textContent=o,2200)};
  try{navigator.clipboard.writeText(t).then(ok,()=>{fallback(t);ok()})}catch(e){fallback(t);ok()}}
@@ -433,7 +433,7 @@ function clean(c,i){const it=(Array.isArray(c.items)?c.items:[]).slice(0,500).ma
 $('file').addEventListener('change',async e=>{const fl=e.target.files[0];if(!fl)return;const m=$('fileMsg');
  try{const j=JSON.parse(await fl.text());const list=Array.isArray(j)?j:j.cards;if(!Array.isArray(list)||!list.length)throw 0;
   cards=list.slice(0,2000).map(clean);byId={};cards.forEach(c=>byId[c.id]=c);LS='shredr-own-'+fl.name+'-'+cards.length;
-  started=false;OWN=true;document.body.classList.add('own');$('again').textContent='Start again';hist=[];$('sync').textContent='Your files';start(local());show(null);$('start').classList.add('off')}
+  started=false;OWN=true;$('sheet').classList.remove('on');document.body.classList.add('own');$('again').textContent='Start again';hist=[];$('sync').textContent='Your files';start(local());show(null);$('start').classList.add('off')}
  catch(err){m.textContent="That file isn't a Shredr cards file. Ask your AI to save it again in the format from the prompt."}
  e.target.value=''});
 $('copyC').addEventListener('click',e=>{const by={delete:[],archive:[],check:[],keep:[]};
