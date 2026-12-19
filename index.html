@@ -443,7 +443,7 @@ $('file').addEventListener('change',async e=>{const fl=e.target.files[0];if(!fl)
  try{const j=JSON.parse(await fl.text());const list=Array.isArray(j)?j:j.cards;if(!Array.isArray(list)||!list.length)throw 0;
   cards=list.slice(0,2000).map(clean);byId={};cards.forEach(c=>byId[c.id]=c);LS='shredr-own-'+fl.name+'-'+cards.length;
   started=false;OWN=true;$('sheet').classList.remove('on');document.body.classList.add('own');$('again').textContent='Start again';hist=[];$('sync').textContent='Your files';start(local());show(null);$('start').classList.add('off')}
- catch(err){$('fileLk').hidden=true;$('fileMsg').style.width='';m.textContent="That file isn't a Shredr cards file. Ask your AI to save it again in the format from the prompt."}
+ catch(err){$('fileLk').hidden=true;$('fileMsg').style.width='';m.textContent="That file isn't a Shredr cards file. Ask your AI to save it again in the format from the prompt.";requestAnimationFrame(fitFine)}
  e.target.value=''});
 $('copyC').addEventListener('click',e=>{const by={delete:[],archive:[],check:[],keep:[]};
  for(const id in dec){const c=byId[id];if(!c)continue;by[dec[id].choice]?.push(c)}
