@@ -180,7 +180,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <ol class="how"><li><i>1</i><span><b>Your own AI</b> looks through the folders you pick and makes a card for each thing.</span></li><li><i>2</i><span><b>Open the cards here.</b> They stay on your device. We never see your files.</span></li><li><i>3</i><span><b>Swipe freely.</b> Nothing's deleted yet.</span></li><li><i>4</i><span><b>Paste your choices back</b> to your AI. It goes through the deletes with you, double checks them if you like, then clears them.</span></li></ol>
 <div class="gos"><button type="button" class="go" id="go">Try it with 7 practice files</button><button type="button" class="go sec" id="own">Use my own files</button></div></div>
 <div class="start setup off" id="rules"><button type="button" class="bk" id="rBack" aria-label="Back">←</button>
-<p class="stepn" id="rStep">Step 1 of 3</p><h2>Your rules</h2><p class="sub">Your AI follows these. A tick means it looks for this. It never deletes anything itself.</p>
+<p class="stepn" id="rStep">Step 1 of 3</p><h2>Your rules</h2><p class="sub" id="rSub">Tick the places your AI should look in. It never deletes anything itself.</p>
 <div class="scroll">
 <section class="stp" data-n="1"><h3>Look in</h3><div class="ticks" id="tFolders">
 <label><input type="checkbox" value="Downloads" checked>Downloads</label><label><input type="checkbox" value="Desktop" checked>Desktop</label><label><input type="checkbox" value="Documents">Documents</label><label><input type="checkbox" value="Pictures">Pictures</label><label><input type="checkbox" value="Movies">Movies</label><form class="addf own" id="addF"><textarea rows="1" id="addName" placeholder="Add any folder, like Old projects" aria-label="Folder name" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form><p class="hintf">Just type the folder name. Your AI will find it and check with you.</p></div></section>
@@ -207,7 +207,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 </div>
 <button type="button" class="go" id="rNext">Next</button></div>
 <div class="start setup off" id="prompt"><button type="button" class="bk" data-to="rules" aria-label="Back">←</button>
-<h2>Copy this to your AI</h2><p class="sub">Use an AI that can see your files, like Claude or ChatGPT on your computer. It only looks. It saves a cards file for you to open here.</p>
+<h2>Copy this to your AI</h2><p class="sub">Use an AI that can see your files, like Claude or ChatGPT on your computer. It doesn't move or delete anything. It just saves a cards file for you to open here.</p>
 <div class="scroll"><pre class="ptext" id="ptext"></pre></div>
 <div class="step2 s1"><i>1</i><span><b>Copy this</b> and paste it into your AI.</span></div><button type="button" class="go blue" id="copyP">Copy the prompt</button>
 <div class="step2"><i>2</i><span><b>When your AI says it's ready,</b> load <b class="fn">shredr-cards.json</b> from your Downloads folder.</span></div>
@@ -415,7 +415,7 @@ const th=Math.max(28,(h-8)*h/H),y=(h-8-th)*sc.scrollTop/(H-h);b.firstChild.style
 addEventListener('resize',bars);
 document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.to)));
 // Your rules is three steps: Look in, Suggest deleting, Always suggest Keep.
-let rStep=1;function setStep(n){rStep=n;document.querySelectorAll('#rules .stp').forEach(x=>x.hidden=+x.dataset.n!==n);$('rStep').textContent='Step '+n+' of 3';$('rNext').textContent='Next';const sc=document.querySelector('#rules .scroll');sc.scrollTop=0;fitHints()}
+let rStep=1;function setStep(n){rStep=n;document.querySelectorAll('#rules .stp').forEach(x=>x.hidden=+x.dataset.n!==n);$('rStep').textContent='Step '+n+' of 3';$('rSub').textContent=['Tick the places your AI should look in. It never deletes anything itself.','A tick means your AI will suggest deleting these. It never deletes anything itself.','A tick means your AI will always suggest Keep for these.'][n-1];$('rNext').textContent='Next';const sc=document.querySelector('#rules .scroll');sc.scrollTop=0;fitHints()}
 $('rNext').addEventListener('click',()=>{if(rStep<3)setStep(rStep+1);else show('prompt')});
 $('rBack').addEventListener('click',()=>{if(rStep>1)setStep(rStep-1);else show('start')});
 $('own').addEventListener('click',()=>{show('rules');setStep(1)});
