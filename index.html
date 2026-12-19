@@ -175,12 +175,13 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .setup .stp .ticks{border-top:4px solid var(--sc)}
 .priv{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;flex:none;font-size:14px;font-weight:600;color:var(--soft)}
 .priv svg{width:14px;height:14px;flex:none}
+.lk svg{width:13px;height:13px;vertical-align:-1px;margin-right:5px}
 </style></head>
 <body>
 <div class="start" id="start"><div class="br"><span id="smon"></span>shredr</div>
 <h1>Tidy your computer like you swipe through Tinder.</h1>
 <ol class="how"><li><i>1</i><span><b>Your own AI</b> looks through the folders you pick and makes a card for each thing.</span></li><li><i>2</i><span><b>Open the cards here.</b> They stay on your device. We never see your files.</span></li><li><i>3</i><span><b>Swipe freely.</b> Nothing's deleted yet.</span></li><li><i>4</i><span><b>Paste your choices back</b> to your AI. It goes through the deletes with you, double checks them if you like, then clears them.</span></li></ol>
-<div class="gos"><button type="button" class="go" id="go">Try it with 7 practice files</button><button type="button" class="go sec" id="own">Use my own files</button></div></div>
+<div class="gos"><button type="button" class="go" id="go">Try it with 7 practice files</button><button type="button" class="go sec" id="own">Use my own files</button><p class="priv"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Private. We never see your files.</p></div></div>
 <div class="start setup off" id="rules"><button type="button" class="bk" id="rBack" aria-label="Back">←</button>
 <p class="stepn" id="rStep">Step 1 of 3</p><h2>Your rules</h2><p class="sub" id="rSub">Tick the places your AI should look in. It never deletes anything itself.</p>
 <div class="scroll">
@@ -214,7 +215,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <div class="step2 s1"><i>1</i><span><b>Copy this</b> and paste it into your AI.</span></div><button type="button" class="go blue" id="copyP">Copy the prompt</button>
 <div class="step2"><i>2</i><span><b>When your AI says it's ready,</b> load <b class="fn">shredr-cards.json</b> from your Downloads folder.</span></div>
 <label class="go filebtn">Load my custom cards<input type="file" id="file" accept=".json,application/json"></label>
-<p class="sub fine"><span id="fileMsg">Your cards open here in your browser. Nothing is uploaded. We never see your files.</span><button type="button" class="info" id="infoB" aria-label="How your files stay private" aria-expanded="false" aria-controls="infoP">i</button></p>
+<p class="sub fine"><span class="lk" id="fileLk"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span id="fileMsg">Your cards open here in your browser. Nothing is uploaded. We never see your files.</span><button type="button" class="info" id="infoB" aria-label="How your files stay private" aria-expanded="false" aria-controls="infoP">i</button></p>
 <div class="infop" id="infoP" role="dialog" aria-label="How your files stay private" hidden><button type="button" class="infox" id="infoX" aria-label="Close">✕</button><h4>How your files stay private</h4><ul>
 <li>Your own AI looks through your files, on your own computer. Shredr never sees them.</li>
 <li>When you load your cards file, your browser opens it right here. It is never uploaded and never sent anywhere.</li>
@@ -434,7 +435,7 @@ $('file').addEventListener('change',async e=>{const fl=e.target.files[0];if(!fl)
  try{const j=JSON.parse(await fl.text());const list=Array.isArray(j)?j:j.cards;if(!Array.isArray(list)||!list.length)throw 0;
   cards=list.slice(0,2000).map(clean);byId={};cards.forEach(c=>byId[c.id]=c);LS='shredr-own-'+fl.name+'-'+cards.length;
   started=false;OWN=true;$('sheet').classList.remove('on');document.body.classList.add('own');$('again').textContent='Start again';hist=[];$('sync').textContent='Your files';start(local());show(null);$('start').classList.add('off')}
- catch(err){m.textContent="That file isn't a Shredr cards file. Ask your AI to save it again in the format from the prompt."}
+ catch(err){$('fileLk').hidden=true;m.textContent="That file isn't a Shredr cards file. Ask your AI to save it again in the format from the prompt."}
  e.target.value=''});
 $('copyC').addEventListener('click',e=>{const by={delete:[],archive:[],check:[],keep:[]};
  for(const id in dec){const c=byId[id];if(!c)continue;by[dec[id].choice]?.push(c)}
