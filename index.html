@@ -173,6 +173,8 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 .setup .stp>h3::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 25%,transparent)}
 .setup .stp[data-n="1"]{--sc:var(--mon);--sct:#5b2fc9}.setup .stp[data-n="2"]{--sc:var(--del);--sct:#c0261b}.setup .stp[data-n="3"]{--sc:var(--keep);--sct:#0f7a4a}
 .setup .stp .ticks{border-top:4px solid var(--sc)}
+.priv{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;flex:none;font-size:14px;font-weight:600;color:var(--soft)}
+.priv svg{width:14px;height:14px;flex:none}
 </style></head>
 <body>
 <div class="start" id="start"><div class="br"><span id="smon"></span>shredr</div>
@@ -205,7 +207,7 @@ body:not(.own) .ownonly,body.own .praconly{display:none}
 <label><input type="checkbox" value="personal photos and videos that are the only copy" checked>Photos and videos that are the only copy</label>
 <form class="addf own" data-list="tKeep"><textarea rows="1" placeholder="Add your own, like photos of my dog" aria-label="Your own rule for keeping" autocomplete="off" enterkeyhint="done"></textarea><button type="submit">Add</button></form></div></section>
 </div>
-<button type="button" class="go" id="rNext">Next</button></div>
+<button type="button" class="go" id="rNext">Next</button><p class="priv" id="privL"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Private. We never see your files.</p></div>
 <div class="start setup off" id="prompt"><button type="button" class="bk" data-to="rules" aria-label="Back">←</button>
 <h2>Copy this to your AI</h2><p class="sub">Use an AI that can see your files, like Claude or ChatGPT on your computer. It doesn't move or delete anything. It just saves a cards file for you to open here.</p>
 <div class="scroll"><pre class="ptext" id="ptext"></pre></div>
